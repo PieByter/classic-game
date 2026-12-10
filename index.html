@@ -3,452 +3,174 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#05070d">
-  <title>Classic Game Arcade — 21 Game</title>
-  <style>
-    :root {
-      --bg: #05070d;
-      --line: rgba(94, 231, 255, .14);
-      --mint: #4fffb0;
-      --cyan: #5ee7ff;
-      --pink: #ff5bd8;
-      --gold: #ffd166;
-      --orange: #ff8c42;
-      --text: #eafff8;
-      --muted: #7da3a0;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background:
-        radial-gradient(circle at 8% 4%, rgba(79, 255, 176, .10), transparent 30%),
-        radial-gradient(circle at 94% 12%, rgba(255, 91, 216, .08), transparent 30%),
-        radial-gradient(circle at 50% 100%, rgba(255, 140, 66, .07), transparent 36%),
-        var(--bg);
-      color: var(--text);
-      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-      display: flex;
-      justify-content: center;
-    }
-    a { color: inherit; }
-
-    .shell {
-      width: min(100%, 1120px);
-      padding: clamp(24px, 5vw, 56px) clamp(18px, 4vw, 32px);
-      display: flex;
-      flex-direction: column;
-      gap: clamp(22px, 3.6vw, 34px);
-    }
-
-    .eyebrow {
-      margin: 0 0 10px;
-      color: var(--mint);
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: .32em;
-    }
-    h1 {
-      margin: 0;
-      font-size: clamp(34px, 7vw, 58px);
-      line-height: .95;
-      letter-spacing: -.03em;
-    }
-    h1 span { color: var(--mint); text-shadow: 0 0 30px rgba(79, 255, 176, .35); }
-    .intro {
-      max-width: 64ch;
-      margin: 16px 0 0;
-      color: #a9c7c2;
-      font-size: clamp(13px, 2vw, 15px);
-      line-height: 1.7;
-    }
-    .count {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 16px;
-      padding: 6px 11px;
-      border: 1px solid rgba(79, 255, 176, .25);
-      border-radius: 999px;
-      color: var(--mint);
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: .12em;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: clamp(14px, 2.2vw, 20px);
-    }
-
-    .card {
-      --c: var(--mint);
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      padding: 0;
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      background: linear-gradient(160deg, rgba(12, 24, 40, .9), rgba(6, 12, 21, .94));
-      color: inherit;
-      text-decoration: none;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05);
-      transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
-    }
-    .card:hover {
-      transform: translateY(-4px);
-      border-color: color-mix(in srgb, var(--c) 50%, transparent);
-      box-shadow: 0 18px 46px rgba(0, 0, 0, .38), 0 0 30px color-mix(in srgb, var(--c) 10%, transparent);
-    }
-    .card:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-
-    .thumb {
-      position: relative;
-      height: 118px;
-      overflow: hidden;
-      border-bottom: 1px solid rgba(255, 255, 255, .05);
-      background:
-        radial-gradient(circle at 78% 22%, color-mix(in srgb, var(--c) 26%, transparent), transparent 52%),
-        linear-gradient(140deg, rgba(255, 255, 255, .04), transparent 55%),
-        repeating-linear-gradient(0deg, color-mix(in srgb, var(--c) 9%, transparent) 0 1px, transparent 1px 26px),
-        repeating-linear-gradient(90deg, color-mix(in srgb, var(--c) 7%, transparent) 0 1px, transparent 1px 26px),
-        #071019;
-    }
-    .thumb::after {
-      content: "";
-      position: absolute;
-      inset: auto -20% -55% 42%;
-      height: 140px;
-      background: radial-gradient(ellipse at center, color-mix(in srgb, var(--c) 20%, transparent), transparent 70%);
-      pointer-events: none;
-    }
-    .num {
-      position: absolute;
-      left: 16px;
-      bottom: 8px;
-      color: color-mix(in srgb, var(--c) 88%, #fff);
-      font-size: 56px;
-      font-weight: 900;
-      line-height: 1;
-      letter-spacing: -.04em;
-      text-shadow: 0 0 26px color-mix(in srgb, var(--c) 50%, transparent);
-      font-variant-numeric: tabular-nums;
-    }
-    .genre {
-      position: absolute;
-      right: 14px;
-      top: 12px;
-      max-width: 62%;
-      color: color-mix(in srgb, var(--c) 78%, #fff);
-      font-size: 8px;
-      font-weight: 900;
-      letter-spacing: .18em;
-      text-align: right;
-      line-height: 1.5;
-    }
-    .genre::before {
-      content: "";
-      display: block;
-      width: 26px;
-      height: 2px;
-      margin: 0 0 6px auto;
-      background: var(--c);
-      box-shadow: 0 0 10px var(--c);
-    }
-
-    .body {
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      gap: 8px;
-      padding: 14px 16px 15px;
-    }
-    .body h2 {
-      margin: 0;
-      color: color-mix(in srgb, var(--c) 90%, #fff);
-      font-size: clamp(17px, 2.2vw, 21px);
-      letter-spacing: .01em;
-    }
-    .body p {
-      margin: 0;
-      color: #9ebbb7;
-      font-size: 12px;
-      line-height: 1.6;
-    }
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 2px;
-    }
-    .tag {
-      padding: 3px 7px;
-      border: 1px solid color-mix(in srgb, var(--c) 18%, transparent);
-      border-radius: 999px;
-      background: color-mix(in srgb, var(--c) 5%, transparent);
-      color: color-mix(in srgb, var(--c) 72%, #cfe9e4);
-      font-size: 8.5px;
-      font-weight: 700;
-      letter-spacing: .07em;
-    }
-    .play {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: auto;
-      padding-top: 10px;
-      color: var(--c);
-      font-size: 10px;
-      font-weight: 900;
-      letter-spacing: .16em;
-    }
-    .play span:last-child { font-size: 17px; line-height: 1; transition: transform .2s ease; }
-    .card:hover .play span:last-child { transform: translateX(4px); }
-
-    footer {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      padding-top: 6px;
-      color: var(--muted);
-      font-size: 10px;
-      letter-spacing: .08em;
-    }
-
-    @media (max-width: 520px) {
-      .thumb { height: 104px; }
-      .num { font-size: 46px; }
-      footer { flex-direction: column; gap: 6px; }
-    }
-  </style>
+  <meta name="theme-color" content="#04070d">
+  <title>Dashboard Arcade — Classic Game</title>
+  <link rel="stylesheet" href="dashboard.css">
 </head>
 <body>
-  <div class="shell">
-    <header>
-      <p class="eyebrow">CLASSIC GAME ARCADE</p>
-      <h1>Pilih <span>Game</span></h1>
-      <p class="intro">21 mini game browser dengan gaya arcade neon. Semua bisa langsung dimainkan tanpa install, server, atau internet. Rekor tersimpan otomatis di browser.</p>
-      <div class="count">21 GAME · OFFLINE · DESKTOP + MOBILE</div>
-    </header>
-
-    <main class="grid">
-      <a class="card" href="ular-neon/index.html" style="--c:#4fffb0">
-        <div class="thumb" aria-hidden="true"><span class="genre">SNAKE<br>ARCADE</span><span class="num">01</span></div>
-        <div class="body">
-          <h2>Ular Neon</h2>
-          <p>Snake klasik neon: makan energi, memanjang, dan hindari tubuh sendiri.</p>
-          <div class="tags"><span class="tag">SNAKE</span><span class="tag">SWIPE</span><span class="tag">HIGH SCORE</span></div>
-          <div class="play"><span>MAIN SEKARANG</span><span>→</span></div>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">CG</div>
+        <div class="brand-text">
+          <strong>CLASSIC<span>ARCADE</span></strong>
+          <small>GAME DASHBOARD</small>
         </div>
-      </a>
+      </div>
 
-      <a class="card" href="flappy-bird/index.html" style="--c:#5ee7ff">
-        <div class="thumb" aria-hidden="true"><span class="genre">TAP<br>ARCADE</span><span class="num">02</span></div>
-        <div class="body">
-          <h2>Flappy Neon</h2>
-          <p>Terbang melewati pipa neon dengan sekali tap. Jaga ritme dan kumpulkan skor.</p>
-          <div class="tags"><span class="tag">TAP / SPASI</span><span class="tag">PIPA</span><span class="tag">HIGH SCORE</span></div>
-          <div class="play"><span>MAIN SEKARANG</span><span>→</span></div>
-        </div>
-      </a>
+      <div class="side-section">
+        <p class="side-label">TAMPILAN</p>
+        <nav class="side-nav" aria-label="Tampilan dashboard">
+          <button type="button" class="nav-btn active" data-view="all">
+            <span>Semua Game</span><b id="navAllCount">21</b>
+          </button>
+          <button type="button" class="nav-btn" data-view="favorites">
+            <span>Favorit</span><b id="navFavCount">0</b>
+          </button>
+          <button type="button" class="nav-btn" data-view="played">
+            <span>Pernah Dimainkan</span><b id="navPlayedCount">0</b>
+          </button>
+        </nav>
+      </div>
 
-      <a class="card" href="kota-3d/index.html" style="--c:#ff5bd8">
-        <div class="thumb" aria-hidden="true"><span class="genre">3D<br>DRIVING</span><span class="num">03</span></div>
-        <div class="body">
-          <h2>Kota Neon 3D</h2>
-          <p>Kemudikan mobil low-poly dan antar paket ke marker pink sebelum waktu habis.</p>
-          <div class="tags"><span class="tag">3D LOW-POLY</span><span class="tag">DRIVING</span><span class="tag">TIMER</span></div>
-          <div class="play"><span>MAIN SEKARANG</span><span>→</span></div>
-        </div>
-      </a>
+      <div class="side-section">
+        <p class="side-label">KATEGORI</p>
+        <nav class="cat-nav" id="catNav" aria-label="Kategori game"></nav>
+      </div>
 
-      <a class="card" href="space-shooter-neon/index.html" style="--c:#5ee7ff">
-        <div class="thumb" aria-hidden="true"><span class="genre">SHOOTER<br>WAVE</span><span class="num">04</span></div>
-        <div class="body">
-          <h2>Space Shooter Neon</h2>
-          <p>Tembak gelombang musuh, ambil power-up, dan bertahan selama mungkin.</p>
-          <div class="tags"><span class="tag">SHOOTER</span><span class="tag">WAVE</span><span class="tag">POWER-UP</span></div>
-          <div class="play"><span>MAIN SEKARANG</span><span>→</span></div>
+      <div class="side-foot">
+        <div class="storage">
+          <div class="storage-head"><span>PENYIMPANAN LOKAL</span><b id="storageSize">0 KB</b></div>
+          <div class="storage-bar"><i id="storageBar"></i></div>
         </div>
-      </a>
+        <button type="button" class="reset-btn" id="resetDashboard">RESET DATA DASHBOARD</button>
+        <p class="side-note">Rekor game tidak terhapus saat dashboard direset. Semua data tetap di browser ini.</p>
+      </div>
+    </aside>
 
-      <a class="card" href="brick-breaker-neon/index.html" style="--c:#ffd166">
-        <div class="thumb" aria-hidden="true"><span class="genre">BREAKOUT<br>ARCADE</span><span class="num">05</span></div>
-        <div class="body">
-          <h2>Brick Breaker Neon</h2>
-          <p>Pantulkan bola, hancurkan semua bata, dan jaga bola tetap di layar.</p>
-          <div class="tags"><span class="tag">BREAKOUT</span><span class="tag">LEVEL</span><span class="tag">POWER-UP</span></div>
-          <div class="play"><span>MAIN SEKARANG</span><span>→</span></div>
+    <main class="main">
+      <header class="topbar">
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/><path d="m17 17 4 4"/>
+          </svg>
+          <input id="searchInput" type="search" placeholder="Cari game, genre, atau tag…" autocomplete="off" aria-label="Cari game">
         </div>
-      </a>
+        <div class="top-meta">
+          <span class="offline-pill"><i></i> 100% OFFLINE</span>
+          <span class="clock" id="clock">--:--</span>
+        </div>
+      </header>
 
-      <a class="card" href="2048-neon/index.html" style="--c:#ff8c42">
-        <div class="thumb" aria-hidden="true"><span class="genre">PUZZLE<br>ANGKA</span><span class="num">06</span></div>
-        <div class="body">
-          <h2>2048 Neon</h2>
-          <p>Geser ubin dan gabungkan angka hingga mencapai 2048. Mainkan di papan 4×4.</p>
-          <div class="tags"><span class="tag">PUZZLE</span><span class="tag">GABUNG</span><span class="tag">HIGH SCORE</span></div>
-          <div class="play"><span>MAIN SEKARANG</span><span>→</span></div>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">LOCAL ARCADE · 21 GAME</p>
+          <h1>Dashboard <span>Arcade</span></h1>
+          <p class="hero-sub">Satu tempat untuk seluruh koleksi: cari game, tandai favorit, pantau sesi terakhir, dan lihat rekor lokal yang tersimpan.</p>
         </div>
-      </a>
+        <div class="stat-grid">
+          <div class="stat-tile">
+            <span>GAME TERSEDIA</span>
+            <b id="statGames">21</b>
+            <i>5 kategori</i>
+          </div>
+          <div class="stat-tile">
+            <span>REKOR TERSIMPAN</span>
+            <b id="statRecords">0</b>
+            <i>dari 21 game</i>
+          </div>
+          <div class="stat-tile">
+            <span>SESI DIMAINKAN</span>
+            <b id="statPlays">0</b>
+            <i id="statPlayedNote">0 game pernah dimainkan</i>
+          </div>
+          <div class="stat-tile">
+            <span>PENYIMPANAN</span>
+            <b id="statStorage">0 KB</b>
+            <i id="statStorageNote">0 kunci lokal</i>
+          </div>
+        </div>
+      </section>
 
-      <a class="card" href="minesweeper-neon/index.html" style="--c:#4fffb0">
-        <div class="thumb" aria-hidden="true"><span class="genre">PUZZLE<br>LOGIKA</span><span class="num">07</span></div>
-        <div class="body">
-          <h2>Minesweeper Neon</h2>
-          <p>Buka papan tanpa mengenai ranjau. Ada bendera, tiga kesulitan, dan riwayat hasil.</p>
-          <div class="tags"><span class="tag">PUZZLE</span><span class="tag">RANJAU</span><span class="tag">RIWAYAT</span></div>
-          <div class="play"><span>MAIN SEKARANG</span><span>→</span></div>
+      <section class="continue" id="continueCard" hidden>
+        <div class="continue-label">LANJUTKAN</div>
+        <div class="continue-copy">
+          <p id="continueMeta">—</p>
+          <h2 id="continueTitle">—</h2>
+          <span id="continueText">—</span>
         </div>
-      </a>
+        <a class="btn-primary" id="continuePlay" href="#">MAIN LAGI <span>→</span></a>
+      </section>
 
-      <a class="card" href="balap-neon-3d/index.html" style="--c:#ff5c6c">
-        <div class="thumb" aria-hidden="true"><span class="genre">3D<br>RACING</span><span class="num">08</span></div>
-        <div class="body">
-          <h2>Balap Neon 3D</h2>
-          <p>Balapan melawan waktu di sirkuit neon. Catat lap terbaik dan total tercepat.</p>
-          <div class="tags"><span class="tag">3D</span><span class="tag">RACING</span><span class="tag">LAP</span></div>
-          <div class="play"><span>MAIN SEKARANG</span><span>→</span></div>
+      <section class="toolbar">
+        <div class="result" aria-live="polite">
+          <b id="resultCount">21</b><span> game</span><em id="activeFilter">· Semua game</em>
         </div>
-      </a>
+        <div class="toolbar-actions">
+          <button type="button" class="chip-btn" id="favToggle" aria-pressed="false">☆ <span>Favorit</span></button>
+          <label class="sort">
+            <span>URUTKAN</span>
+            <select id="sortSelect" aria-label="Urutkan game">
+              <option value="collection">Koleksi</option>
+              <option value="plays">Paling sering</option>
+              <option value="last">Terakhir dimainkan</option>
+              <option value="az">Nama A–Z</option>
+              <option value="category">Kategori</option>
+            </select>
+          </label>
+        </div>
+      </section>
 
-      <a class="card" href="bajaj-rush/index.html" style="--c:#ffd166">
-        <div class="thumb" aria-hidden="true"><span class="genre">3D<br>ENDLESS</span><span class="num">09</span></div>
-        <div class="body">
-          <h2>Bajaj Rush</h2>
-          <p>Kendarai bajaj di jalan kota, hindari lalu lintas, dan antar penumpang.</p>
-          <div class="tags"><span class="tag">3D</span><span class="tag">ENDLESS</span><span class="tag">DELIVERY</span></div>
-          <div class="play"><span>MAIN SEKARANG</span><span>→</span></div>
-        </div>
-      </a>
+      <section class="grid" id="grid" aria-label="Daftar game"></section>
+      <div class="empty" id="empty" hidden>
+        <b>Tidak ada game yang cocok</b>
+        <span>Coba kata kunci lain atau bersihkan filter yang aktif.</span>
+        <button type="button" id="clearFilters">BERSIHKAN FILTER</button>
+      </div>
 
-      <a class="card" href="endless-runner-3d/index.html" style="--c:#5ee7ff">
-        <div class="thumb" aria-hidden="true"><span class="genre">3D<br>RUNNER</span><span class="num">10</span></div>
-        <div class="body">
-          <h2>Endless Runner 3D</h2>
-          <p>Berlari di koridor neon, lompati rintangan, dan kumpulkan skor sebanyak mungkin.</p>
-          <div class="tags"><span class="tag">3D</span><span class="tag">RUNNER</span><span class="tag">ENDLESS</span></div>
-          <div class="play"><span>MAIN SEKARANG</span><span>→</span></div>
-        </div>
-      </a>
-
-      <a class="card" href="mini-golf-3d/index.html" style="--c:#4fffb0">
-        <div class="thumb" aria-hidden="true"><span class="genre">3D<br>SPORTS</span><span class="num">11</span></div>
-        <div class="body">
-          <h2>Mini Golf 3D</h2>
-          <p>Selesaikan sembilan hole mini golf 3D dengan pukulan sesedikit mungkin.</p>
-          <div class="tags"><span class="tag">3D</span><span class="tag">GOLF</span><span class="tag">9 HOLE</span></div>
-          <div class="play"><span>MAIN SEKARANG</span><span>→</span></div>
-        </div>
-      </a>
-
-      <a class="card" href="tower-defense-3d/index.html" style="--c:#b388ff">
-        <div class="thumb" aria-hidden="true"><span class="genre">3D<br>STRATEGI</span><span class="num">12</span></div>
-        <div class="body">
-          <h2>Tower Defense 3D</h2>
-          <p>Bangun menara di jalur musuh, kelola biaya, dan bertahan dari gelombang.</p>
-          <div class="tags"><span class="tag">3D</span><span class="tag">STRATEGI</span><span class="tag">WAVE</span></div>
-          <div class="play"><span>MAIN SEKARANG</span><span>→</span></div>
-        </div>
-      </a>
-
-      <a class="card" href="space-flight-neon/index.html" style="--c:#5ee7ff">
-        <div class="thumb" aria-hidden="true"><span class="genre">3D<br>FLIGHT</span><span class="num">13</span></div>
-        <div class="body">
-          <h2>Space Flight Neon</h2>
-          <p>Terbang melewati asteroid dan drone, kumpulkan kristal, dan gunakan boost.</p>
-          <div class="tags"><span class="tag">3D</span><span class="tag">FLIGHT</span><span class="tag">KRISTAL</span></div>
-          <div class="play"><span>MAIN SEKARANG</span><span>→</span></div>
-        </div>
-      </a>
-
-      <a class="card" href="tank-duel-neon/index.html" style="--c:#ff8c42">
-        <div class="thumb" aria-hidden="true"><span class="genre">DUEL<br>LOKAL</span><span class="num">14</span></div>
-        <div class="body">
-          <h2>Tank Duel Neon</h2>
-          <p>Duel tank dua pemain di arena neon. Pantulkan peluru dan menangkan tiga ronde.</p>
-          <div class="tags"><span class="tag">2 PEMAIN</span><span class="tag">LOKAL</span><span class="tag">3 RONDE</span></div>
-          <div class="play"><span>MAIN SEKARANG</span><span>→</span></div>
-        </div>
-      </a>
-
-      <a class="card" href="maze-neon/index.html" style="--c:#ffd166">
-        <div class="thumb" aria-hidden="true"><span class="genre">LABIRIN<br>ARCADE</span><span class="num">15</span></div>
-        <div class="body">
-          <h2>Maze Neon</h2>
-          <p>Makan semua pelet, hindari penjaga, dan gunakan pelet besar untuk membalik keadaan.</p>
-          <div class="tags"><span class="tag">LABIRIN</span><span class="tag">PENJAGA</span><span class="tag">ARCADE</span></div>
-          <div class="play"><span>MAIN SEKARANG</span><span>→</span></div>
-        </div>
-      </a>
-
-      <a class="card" href="rhythm-tap-neon/index.html" style="--c:#ff5bd8">
-        <div class="thumb" aria-hidden="true"><span class="genre">RITME<br>MUSIK</span><span class="num">16</span></div>
-        <div class="body">
-          <h2>Rhythm Tap Neon</h2>
-          <p>Tiga lagu synthwave original, empat lajur, combo, dan grade S sampai D.</p>
-          <div class="tags"><span class="tag">4 LAJUR</span><span class="tag">MUSIK</span><span class="tag">GRADE</span></div>
-          <div class="play"><span>MAIN SEKARANG</span><span>→</span></div>
-        </div>
-      </a>
-
-      <a class="card" href="memory-match-neon/index.html" style="--c:#b388ff">
-        <div class="thumb" aria-hidden="true"><span class="genre">MEMORI<br>KARTU</span><span class="num">17</span></div>
-        <div class="body">
-          <h2>Memory Match Neon</h2>
-          <p>Buka dua kartu dan cocokkan sepuluh simbol neon. Ada dua tingkat kesulitan.</p>
-          <div class="tags"><span class="tag">MEMORI</span><span class="tag">KARTU</span><span class="tag">REKOR</span></div>
-          <div class="play"><span>MAIN SEKARANG</span><span>→</span></div>
-        </div>
-      </a>
-
-      <a class="card" href="sliding-puzzle-neon/index.html" style="--c:#ff8c42">
-        <div class="thumb" aria-hidden="true"><span class="genre">PUZZLE<br>GESER</span><span class="num">18</span></div>
-        <div class="body">
-          <h2>Sliding Puzzle Neon</h2>
-          <p>Geser ubin angka hingga tersusun rapi. Pilih papan 3×3 atau 4×4.</p>
-          <div class="tags"><span class="tag">PUZZLE</span><span class="tag">GESER</span><span class="tag">PRATINJAU</span></div>
-          <div class="play"><span>MAIN SEKARANG</span><span>→</span></div>
-        </div>
-      </a>
-
-      <a class="card" href="warung-tycoon/index.html" style="--c:#ff8c42">
-        <div class="thumb" aria-hidden="true"><span class="genre">MANAJEMEN<br>WARUNG</span><span class="num">19</span></div>
-        <div class="body">
-          <h2>Warung Tycoon</h2>
-          <p>Layani pelanggan, masak pesanan, kelola stok, dan tingkatkan warung tiap hari.</p>
-          <div class="tags"><span class="tag">MANAJEMEN</span><span class="tag">STOK</span><span class="tag">UPGRADE</span></div>
-          <div class="play"><span>MAIN SEKARANG</span><span>→</span></div>
-        </div>
-      </a>
-
-      <a class="card" href="candi-stack/index.html" style="--c:#ffd166">
-        <div class="thumb" aria-hidden="true"><span class="genre">TIMING<br>TANTANGAN</span><span class="num">20</span></div>
-        <div class="body">
-          <h2>Candi Stack</h2>
-          <p>Jatuhkan balok tepat di atas balok sebelumnya dan susun candi setinggi mungkin.</p>
-          <div class="tags"><span class="tag">TIMING</span><span class="tag">PERFECT</span><span class="tag">REKOR</span></div>
-          <div class="play"><span>MAIN SEKARANG</span><span>→</span></div>
-        </div>
-      </a>
-
-      <a class="card" href="batik-pattern/index.html" style="--c:#ffd166">
-        <div class="thumb" aria-hidden="true"><span class="genre">POLA<br>12 LEVEL</span><span class="num">21</span></div>
-        <div class="body">
-          <h2>Batik Pattern</h2>
-          <p>Tukar potongan dan susun kembali pola batik original. Dua belas level menanti.</p>
-          <div class="tags"><span class="tag">POLA</span><span class="tag">HINT</span><span class="tag">12 LEVEL</span></div>
-          <div class="play"><span>MAIN SEKARANG</span><span>→</span></div>
-        </div>
-      </a>
+      <footer class="foot">
+        <span>CLASSIC GAME ARCADE · 21 GAME</span>
+        <span>Semua aset lokal · tanpa internet · data tersimpan di browser</span>
+      </footer>
     </main>
-
-    <footer>
-      <span>CLASSIC GAME ARCADE · 21 GAMES</span>
-      <span>Buka lewat browser · data rekor tersimpan lokal</span>
-    </footer>
   </div>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" data-close aria-label="Tutup detail">✕</button>
+      <div class="modal-hero" id="modalHero">
+        <span class="modal-num" id="modalNum">01</span>
+        <div class="modal-heading">
+          <p id="modalMeta">—</p>
+          <h2 id="modalTitle">—</h2>
+        </div>
+      </div>
+      <p class="modal-desc" id="modalDesc">—</p>
+      <div class="modal-record" id="modalRecord">—</div>
+      <div class="modal-cols">
+        <div>
+          <h3>KONTROL</h3>
+          <p id="modalControls">—</p>
+        </div>
+        <div>
+          <h3>FITUR</h3>
+          <ul id="modalFeatures"></ul>
+        </div>
+      </div>
+      <div class="modal-storage">
+        <h3>PENYIMPANAN LOKAL</h3>
+        <div id="modalStorage"></div>
+      </div>
+      <div class="modal-session" id="modalSession">—</div>
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" id="modalFav">☆ FAVORIT</button>
+        <a class="btn-primary" id="modalPlay" href="#">MAIN SEKARANG <span>→</span></a>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="dashboard.js"></script>
 </body>
 </html>

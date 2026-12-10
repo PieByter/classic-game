@@ -1,6 +1,6 @@
 # Classic Game
 
-Koleksi **21 mini game browser** bertema arcade neon. Semua game berjalan offline, tanpa install, tanpa server, dan tanpa build step. Rekor serta pengaturan tersimpan otomatis di `localStorage`.
+Koleksi **21 mini game browser** bertema arcade neon dengan **dashboard** untuk mencari, memfilter, menandai favorit, dan memantau rekor. Semua game berjalan offline, tanpa install, tanpa server, dan tanpa build step. Rekor serta pengaturan tersimpan otomatis di `localStorage`.
 
 ## Daftar game
 
@@ -28,10 +28,23 @@ Koleksi **21 mini game browser** bertema arcade neon. Semua game berjalan offlin
 | 20 | Candi Stack | `candi-stack/` | Timing | Perfect, kamera naik, rekor tinggi |
 | 21 | Batik Pattern | `batik-pattern/` | Puzzle pola | 12 level, hint, pola prosedural |
 
+## Dashboard
+
+`index.html` adalah dashboard untuk seluruh koleksi:
+
+- Ringkasan 21 game, 5 kategori, jumlah rekor tersimpan, sesi yang dilacak, dan pemakaian `localStorage`.
+- Pencarian judul/genre/tag, filter kategori, serta urutan koleksi, paling sering, terakhir dimainkan, A–Z, atau kategori.
+- Favorit, tampilan "pernah dimainkan", dan kartu **Lanjutkan** untuk sesi terakhir.
+- Modal detail berisi deskripsi, kontrol, fitur, dan kunci penyimpanan tiap game.
+- Rekor lokal dibaca langsung dari `localStorage` dan ditampilkan di kartu.
+- Data dashboard disimpan di `classicGame.dashboard.*`; tombol reset hanya menghapus data dashboard, bukan rekor game.
+
+File dashboard: `index.html`, `dashboard.css`, `dashboard.js`.
+
 ## Cara mulai
 
-1. Buka `index.html` di browser untuk melihat menu arcade.
-2. Pilih game, lalu klik tombol mulai.
+1. Buka `index.html` untuk membuka dashboard.
+2. Cari atau filter game, tandai favorit, lalu klik **MAIN**.
 3. Gunakan `P`/`Esc` untuk pause dan `M` untuk mute (tersedia juga lewat tombol HUD).
 
 Tidak perlu internet. Game 3D memakai salinan Three.js lokal di `shared/vendor/three.min.js`.
@@ -44,13 +57,15 @@ Folder `shared/` menyediakan shell arcade yang dipakai semua game:
 - `shared/arcade.css` — tema gelap neon, layout responsif, komponen HUD/overlay.
 - `shared/vendor/three.min.js` — satu salinan Three.js untuk semua game 3D.
 
-Konvensi penyimpanan: semua kunci memakai awalan `classicGame.`, misalnya `classicGame.minesweeper.bestEasy`, `classicGame.rhythmTap.best.neon-drift.normal`, dan `classicGame.warungTycoon.bestProfit`.
+Konvensi penyimpanan: semua kunci game memakai awalan `classicGame.`, misalnya `classicGame.minesweeper.bestEasy`, `classicGame.rhythmTap.best.neon-drift.normal`, dan `classicGame.warungTycoon.bestProfit`. Dashboard memakai `classicGame.dashboard.plays`, `.last`, `.lastGame`, dan `.favorites`.
 
 ## Struktur
 
 ```
 classic-game/
-├─ index.html              # launcher 21 game
+├─ index.html              # dashboard 21 game
+├─ dashboard.css
+├─ dashboard.js
 ├─ README.md
 ├─ shared/
 │  ├─ arcade.js
