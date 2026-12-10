@@ -1,0 +1,192 @@
+.td-badge {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: min(92vw, 460px);
+  padding: 5px 12px;
+  border: 1px solid rgba(255, 209, 102, .3);
+  border-radius: 999px;
+  background: rgba(7, 16, 24, .78);
+  color: var(--gold);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .08em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+.td-badge.boss {
+  border-color: rgba(255, 92, 108, .5);
+  color: var(--red);
+}
+.td-speed {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  min-width: 42px;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid rgba(94, 231, 255, .32);
+  border-radius: 999px;
+  background: rgba(7, 16, 24, .78);
+  color: var(--cyan);
+  font-size: 11px;
+  font-weight: 900;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.td-speed.fast {
+  border-color: rgba(255, 209, 102, .45);
+  color: var(--gold);
+}
+.td-build {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 7px;
+  padding: 7px;
+  border: 1px solid rgba(94, 231, 255, .18);
+  border-radius: 14px;
+  background: rgba(7, 16, 24, .8);
+  backdrop-filter: blur(6px);
+}
+.td-build button {
+  position: relative;
+  width: 92px;
+  padding: 8px 6px 7px;
+  border: 1px solid rgba(94, 231, 255, .18);
+  border-radius: 9px;
+  background: rgba(10, 22, 30, .9);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.td-build button b {
+  display: block;
+  font-size: 10px;
+  letter-spacing: .06em;
+}
+.td-build button span {
+  display: block;
+  margin-top: 2px;
+  font-size: 9px;
+  color: var(--gold);
+  font-weight: 900;
+}
+.td-build button kbd {
+  position: absolute;
+  top: 4px;
+  right: 5px;
+  font-size: 8px;
+  color: rgba(123, 166, 173, .7);
+}
+.td-build button.laser { border-color: rgba(94, 231, 255, .38); }
+.td-build button.laser b { color: var(--cyan); }
+.td-build button.cannon { border-color: rgba(255, 209, 102, .38); }
+.td-build button.cannon b { color: var(--gold); }
+.td-build button.slow { border-color: rgba(179, 136, 255, .38); }
+.td-build button.slow b { color: #c9a8ff; }
+.td-build button.active {
+  background: rgba(94, 231, 255, .14);
+  box-shadow: 0 0 16px rgba(94, 231, 255, .18);
+  border-color: var(--cyan);
+}
+.td-build button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+.td-info {
+  position: absolute;
+  left: 50%;
+  bottom: 94px;
+  transform: translateX(-50%);
+  display: none;
+  align-items: center;
+  gap: 8px;
+  max-width: min(94vw, 470px);
+  padding: 8px 10px;
+  border: 1px solid rgba(94, 231, 255, .22);
+  border-radius: 12px;
+  background: rgba(7, 16, 24, .88);
+  backdrop-filter: blur(6px);
+}
+.td-info.show { display: flex; }
+.td-info-text { min-width: 0; }
+.td-info-text b {
+  display: block;
+  font-size: 10px;
+  letter-spacing: .05em;
+  color: var(--cyan);
+  white-space: nowrap;
+}
+.td-info-text span {
+  display: block;
+  margin-top: 2px;
+  font-size: 9px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.td-info button {
+  padding: 7px 9px;
+  border: 1px solid rgba(79, 255, 176, .35);
+  border-radius: 8px;
+  background: rgba(79, 255, 176, .1);
+  color: var(--mint);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .04em;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.td-info button[data-role="sell"] {
+  border-color: rgba(255, 92, 108, .35);
+  background: rgba(255, 92, 108, .1);
+  color: #ff8f9c;
+}
+.td-info button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+.td-wave {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  padding: 11px 15px;
+  border: 1px solid rgba(255, 209, 102, .5);
+  border-radius: 11px;
+  background: rgba(255, 209, 102, .14);
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .08em;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 0 18px rgba(255, 209, 102, .12);
+}
+.td-wave.hidden { display: none; }
+.td-hint {
+  position: absolute;
+  left: 14px;
+  bottom: 18px;
+  max-width: 190px;
+  color: rgba(123, 166, 173, .68);
+  font-size: 8px;
+  line-height: 1.5;
+  letter-spacing: .05em;
+  pointer-events: none;
+}
+@media (max-width: 720px) {
+  .td-build button { width: 78px; }
+  .td-wave { right: 10px; bottom: 82px; padding: 9px 12px; }
+  .td-hint { display: none; }
+  .td-info { bottom: 164px; }
+}
+@media (pointer: coarse) {
+  .td-hint { display: none; }
+}

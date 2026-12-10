@@ -1,0 +1,44 @@
+.cs-wrap {
+  position: absolute;
+  inset: 0;
+}
+.cs-badge {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-8px);
+  padding: 6px 14px;
+  border: 1px solid rgba(255, 209, 102, .45);
+  border-radius: 999px;
+  background: rgba(8, 16, 24, .86);
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .14em;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .18s, transform .18s;
+  white-space: nowrap;
+}
+.cs-badge.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+.cs-badge.perfect {
+  border-color: rgba(79, 255, 176, .6);
+  color: var(--mint);
+  box-shadow: 0 0 22px rgba(79, 255, 176, .25);
+}
+.cs-tap {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  color: rgba(123, 166, 173, .55);
+  font-size: 9px;
+  letter-spacing: .12em;
+  pointer-events: none;
+}
+@media (max-width: 480px) {
+  .cs-badge { font-size: 9px; padding: 5px 11px; }
+}

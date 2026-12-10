@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#04070d">
+  <title>Kota Neon 3D — Mini Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="game-shell">
+    <header class="hud">
+      <div class="brand">KOTA<span>NEON</span></div>
+
+      <div class="stats">
+        <div class="stat"><span>SKOR</span><strong id="score">0</strong></div>
+        <div class="stat time-stat" id="timeStat">
+          <span>WAKTU</span>
+          <strong id="time">75</strong>
+          <div class="time-bar"><i id="timeBar"></i></div>
+        </div>
+        <div class="stat"><span>TERBAIK</span><strong id="best">0</strong></div>
+      </div>
+
+      <div class="actions">
+        <button class="icon-btn" id="pauseBtn" type="button" aria-label="Pause">⏸</button>
+        <button class="icon-btn" id="soundBtn" type="button" aria-label="Nyalakan atau matikan suara">🔊</button>
+      </div>
+    </header>
+
+    <main class="stage" id="stage">
+      <canvas id="game" aria-label="Kota Neon 3D"></canvas>
+      <div class="vignette"></div>
+
+      <div class="ui-layer">
+        <div class="compass">
+          <div class="compass-arrow" id="compassArrow"></div>
+          <span id="targetDistance">-- m</span>
+        </div>
+
+        <div class="minimap-wrap">
+          <canvas id="minimap" width="300" height="300"></canvas>
+          <span>TARGET</span>
+        </div>
+
+        <div class="speed-panel">
+          <strong id="speed">0</strong>
+          <span>KM/H</span>
+        </div>
+
+        <div class="toast" id="toast"></div>
+
+        <div class="joystick" id="joystick" aria-label="Kontrol sentuh">
+          <div class="joystick-base">
+            <div class="joystick-knob" id="joystickKnob"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="overlay" id="overlay">
+        <div class="panel">
+          <p class="eyebrow">ARCADE / 03</p>
+          <h1 id="overlayTitle">KOTA NEON</h1>
+          <p class="panel-text" id="overlayText">Menyiapkan kota...</p>
+          <button class="start-btn" id="startBtn" type="button">MULAI</button>
+          <p class="hint"><kbd>WASD</kbd> / panah · <kbd>Spasi</kbd> rem · <kbd>P</kbd> pause · joystick di HP</p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span>KOTA NEON 3D · LOW-POLY DRIVER</span>
+      <span id="statusText">MENYIAPKAN KOTA…</span>
+    </footer>
+  </div>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

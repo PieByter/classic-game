@@ -1,0 +1,57 @@
+.tank-tip {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  max-width: 94vw;
+  padding: 6px 10px;
+  border: 1px solid rgba(94, 231, 255, .16);
+  border-radius: 999px;
+  background: rgba(7, 16, 24, .72);
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.tank-tip b {
+  color: var(--cyan);
+  font-weight: 900;
+}
+.tank-tip b.p2 {
+  color: var(--pink);
+}
+.tank-tip kbd {
+  display: inline-block;
+  margin: 0 1px;
+  padding: 1px 4px;
+  border: 1px solid rgba(123, 166, 173, .3);
+  border-radius: 4px;
+  background: rgba(10, 24, 34, .9);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 8px;
+  font-weight: 900;
+}
+.tank-mode {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 10px;
+  border: 1px solid rgba(255, 91, 216, .24);
+  border-radius: 999px;
+  background: rgba(7, 16, 24, .74);
+  color: var(--pink);
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: .14em;
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  .tank-tip { display: none; }
+  .tank-mode { display: none; }
+}

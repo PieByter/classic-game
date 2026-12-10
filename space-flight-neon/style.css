@@ -1,0 +1,140 @@
+.flight-reticle {
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  width: 36px;
+  height: 36px;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(94, 231, 255, .42);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.flight-reticle::before,
+.flight-reticle::after {
+  content: "";
+  position: absolute;
+  background: rgba(94, 231, 255, .6);
+}
+.flight-reticle::before {
+  left: 50%;
+  top: -7px;
+  width: 1px;
+  height: 8px;
+  transform: translateX(-50%);
+}
+.flight-reticle::after {
+  top: 50%;
+  left: -7px;
+  height: 1px;
+  width: 8px;
+  transform: translateY(-50%);
+}
+.flight-reticle b {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 3px;
+  height: 3px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 8px var(--cyan);
+}
+.flight-cooldown {
+  position: absolute;
+  left: 50%;
+  top: calc(54% + 26px);
+  width: 74px;
+  height: 3px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: rgba(94, 231, 255, .16);
+  overflow: hidden;
+  pointer-events: none;
+}
+.flight-cooldown i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--cyan), var(--mint));
+}
+.flight-boost {
+  position: absolute;
+  right: 16px;
+  bottom: 84px;
+  width: 116px;
+  padding: 6px 8px;
+  border: 1px solid rgba(255, 209, 102, .25);
+  border-radius: 9px;
+  background: rgba(7, 16, 24, .72);
+  pointer-events: none;
+}
+.flight-boost span {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--gold);
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: .12em;
+}
+.flight-boost .bar {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 209, 102, .18);
+  overflow: hidden;
+}
+.flight-boost .bar i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), #ff8c42);
+}
+.flight-buttons {
+  position: absolute;
+  right: 14px;
+  bottom: 16px;
+  display: flex;
+  gap: 8px;
+}
+.flight-btn {
+  width: 64px;
+  height: 48px;
+  border: 1px solid rgba(94, 231, 255, .34);
+  border-radius: 11px;
+  background: rgba(7, 16, 24, .8);
+  color: var(--cyan);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .06em;
+  cursor: pointer;
+  touch-action: none;
+}
+.flight-btn.boost {
+  border-color: rgba(255, 209, 102, .34);
+  color: var(--gold);
+}
+.flight-btn:active {
+  background: rgba(94, 231, 255, .16);
+}
+.flight-flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, transparent 45%, rgba(255, 60, 90, .42) 100%);
+  opacity: 0;
+  transition: opacity .1s linear;
+}
+.flight-hint {
+  position: absolute;
+  left: 14px;
+  bottom: 18px;
+  color: rgba(123, 166, 173, .7);
+  font-size: 8px;
+  line-height: 1.6;
+  letter-spacing: .06em;
+  pointer-events: none;
+}
+@media (max-width: 720px) {
+  .flight-boost { bottom: 76px; }
+  .flight-hint { display: none; }
+}

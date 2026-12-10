@@ -1,0 +1,78 @@
+.balap-minimap {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 132px;
+  height: 132px;
+  border: 1px solid rgba(94, 231, 255, .2);
+  border-radius: 12px;
+  background: rgba(4, 12, 19, .72);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
+  pointer-events: none;
+}
+.balap-cp {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 11px;
+  border: 1px solid rgba(255, 209, 102, .28);
+  border-radius: 999px;
+  background: rgba(7, 16, 24, .72);
+  color: var(--gold);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .1em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.balap-buttons {
+  position: absolute;
+  right: 16px;
+  bottom: 18px;
+  display: none;
+  gap: 10px;
+  align-items: flex-end;
+}
+.balap-btn {
+  width: 72px;
+  height: 72px;
+  border: 1px solid rgba(94, 231, 255, .35);
+  border-radius: 50%;
+  background: rgba(7, 18, 28, .7);
+  color: var(--cyan);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .06em;
+  touch-action: none;
+  user-select: none;
+  backdrop-filter: blur(4px);
+}
+.balap-btn.brake {
+  width: 58px;
+  height: 58px;
+  border-color: rgba(255, 92, 108, .4);
+  color: var(--red);
+}
+.balap-btn:active {
+  background: rgba(94, 231, 255, .2);
+}
+.balap-btn.brake:active {
+  background: rgba(255, 92, 108, .18);
+}
+.balap-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  color: rgba(123, 166, 173, .75);
+  font-size: 9px;
+  letter-spacing: .08em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+@media (pointer: coarse) {
+  .balap-buttons { display: flex; }
+  .balap-hint { display: none; }
+  .balap-minimap { width: 104px; height: 104px; }
+}
