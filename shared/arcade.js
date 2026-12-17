@@ -318,25 +318,30 @@
     let active = false;
     let pointerId = null;
 
-    element.addEventListener("pointerdown", (event) => {
-      active = true;
-      pointerId = event.pointerId;
-      startX = event.clientX;
-      startY = event.clientY;
-      element.setPointerCapture?.(event.pointerId);
-    });
-
-    element.addEventListener("pointerup", (event) => {
+    function finish(event, cancelled) {
       if (!active || event.pointerId !== pointerId) return;
       active = false;
+      pointerId = null;
+      if (cancelled) return;
       const dx = event.clientX - startX;
       const dy = event.clientY - startY;
       if (Math.hypot(dx, dy) < 24) return;
       if (Math.abs(dx) > Math.abs(dy)) onSwipe(dx > 0 ? "right" : "left");
       else onSwipe(dy > 0 ? "down" : "up");
+    }
+
+    // Jangan memakai setPointerCapture di sini: capture pada elemen induk
+    // membatalkan event click tombol (mis. tombol MULAI di overlay).
+    element.addEventListener("pointerdown", (event) => {
+      if (active || (event.pointerType === "mouse" && event.button !== 0)) return;
+      active = true;
+      pointerId = event.pointerId;
+      startX = event.clientX;
+      startY = event.clientY;
     });
 
-    element.addEventListener("pointercancel", () => { active = false; });
+    window.addEventListener("pointerup", (event) => finish(event, false));
+    window.addEventListener("pointercancel", (event) => finish(event, true));
   }
 
   function createJoystick(parent, onChange) {

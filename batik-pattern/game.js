@@ -214,16 +214,6 @@
     }
     c.restore();
 
-    // Bingkai pola
-    c.globalAlpha = 0.5;
-    c.strokeStyle = palette.line;
-    c.lineWidth = 5;
-    c.strokeRect(4, 4, S - 8, S - 8);
-    c.globalAlpha = 0.85;
-    c.lineWidth = 1.4;
-    c.strokeRect(12, 12, S - 24, S - 24);
-    c.globalAlpha = 1;
-
     return canvas;
   }
 
