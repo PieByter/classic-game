@@ -1441,45 +1441,106 @@
     }
   }
 
+  // Simulasi lintasan yang identik dengan fireShot + stepProjectile sehingga
+  // titik-titik pratinjau benar-benar jatuh di jalur proyektil sesungguhnya.
+  function simulatePreview(angleDeg, power) {
+    const p = clamp(power, 0, 1);
+    const rad = clamp(angleDeg, 4, 86) * Math.PI / 180;
+    const dirx = Math.cos(rad);
+    const diry = -Math.sin(rad);
+    const pull = p * maxPull;
+    const speed = MAX_SPEED * p;
+    const r = 11;
+    let x = anchor.x - dirx * pull;
+    let y = anchor.y - diry * pull;
+    let vx = dirx * speed;
+    let vy = diry * speed;
+    const points = [{ x, y, t: 0, bounce: false, impact: false }];
+    let t = 0;
+    let bounces = 0;
+    let sampleAcc = 0;
+    const SAMPLE_EVERY = 1 / 60;
+
+    while (t < 3.2 && points.length < 76) {
+      const currentSpeed = Math.hypot(vx, vy);
+      const steps = clamp(Math.ceil((currentSpeed * FIXED) / 7), 1, 14);
+      const h = FIXED / steps;
+      for (let s = 0; s < steps; s += 1) {
+        vy += G * h;
+        x += vx * h;
+        y += vy * h;
+
+        if (x - r < 3) { x = 3 + r; vx = Math.abs(vx) * 0.5; }
+        if (x + r > worldW - 3) { x = worldW - 3 - r; vx = -Math.abs(vx) * 0.5; }
+
+        if (y + r > groundY) {
+          y = groundY - r;
+          if (vy > 90) {
+            vy = -vy * 0.38;
+            vx *= 0.78;
+            bounces += 1;
+            if (bounces >= 2) {
+              points.push({ x, y, t: t + h, bounce: true, impact: true });
+              return points;
+            }
+          } else {
+            vy = 0;
+            vx *= 1 - Math.min(0.9, 5 * h);
+          }
+        }
+
+        for (const b of bodies) {
+          if (!b.alive) continue;
+          const cx = clamp(x, b.x - b.hw, b.x + b.hw);
+          const cy = clamp(y, b.y - b.hh, b.y + b.hh);
+          const dx = x - cx;
+          const dy = y - cy;
+          if (dx * dx + dy * dy <= r * r) {
+            points.push({ x, y, t: t + h, bounce: bounces > 0, impact: true });
+            return points;
+          }
+        }
+        t += h;
+      }
+      sampleAcc += FIXED;
+      if (sampleAcc >= SAMPLE_EVERY - 1e-6) {
+        sampleAcc = 0;
+        const resting = Math.hypot(vx, vy) < 45 && Math.abs(y - (groundY - r)) < 2;
+        points.push({ x, y, t, bounce: bounces > 0, impact: resting });
+        if (resting) break;
+      }
+    }
+    return points;
+  }
+
   function drawAim() {
     if (state !== "playing" || phase !== "ready") return;
-    const v = aimVector();
-    const speed = MAX_SPEED * aimPower;
-    let x = anchor.x;
-    let y = anchor.y;
-    let vx = v.dirx * speed;
-    let vy = v.diry * speed;
-    const step = 0.055;
+    const points = simulatePreview(aimAngle, aimPower);
     ctx.save();
-    for (let i = 0; i < 26; i += 1) {
-      x += vx * step;
-      y += vy * step;
-      vy += G * step;
-      if (y > groundY - 4 || x > worldW + 20) break;
-      let blocked = false;
-      for (const b of bodies) {
-        if (!b.alive) continue;
-        if (x > b.x - b.hw && x < b.x + b.hw && y > b.y - b.hh && y < b.y + b.hh) {
-          blocked = true;
-          break;
-        }
-      }
-      const alpha = 0.62 * (1 - i / 30);
-      ctx.globalAlpha = alpha;
-      ctx.fillStyle = i === 0 ? "#fff6d8" : "#ffd166";
-      const rr = clamp(4.2 - i * 0.1, 1.2, 4.2);
+    for (let i = 0; i < points.length; i += 1) {
+      const p = points[i];
+      const fade = clamp(1 - i / Math.max(26, points.length * 1.15), 0.1, 1);
+      ctx.globalAlpha = p.bounce ? 0.36 * fade : 0.74 * fade;
+      ctx.fillStyle = p.bounce ? "#ff9be6" : i < 2 ? "#fff6d8" : "#ffd166";
+      const rr = clamp((p.bounce ? 3.2 : 4.2) - i * 0.05, 1.3, 4.2);
       ctx.beginPath();
-      ctx.arc(x, y, rr, 0, Math.PI * 2);
+      ctx.arc(p.x, p.y, rr, 0, Math.PI * 2);
       ctx.fill();
-      if (blocked) {
-        ctx.globalAlpha = 0.9;
-        ctx.strokeStyle = "#ffd166";
-        ctx.lineWidth = 1.6;
-        ctx.beginPath();
-        ctx.arc(x, y, rr + 3, 0, Math.PI * 2);
-        ctx.stroke();
-        break;
-      }
+    }
+    const lastPoint = points[points.length - 1];
+    if (lastPoint && lastPoint.impact) {
+      ctx.globalAlpha = 0.95;
+      ctx.strokeStyle = "#ffd166";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.arc(lastPoint.x, lastPoint.y, 7.5, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(lastPoint.x - 3.5, lastPoint.y);
+      ctx.lineTo(lastPoint.x + 3.5, lastPoint.y);
+      ctx.moveTo(lastPoint.x, lastPoint.y - 3.5);
+      ctx.lineTo(lastPoint.x, lastPoint.y + 3.5);
+      ctx.stroke();
     }
     ctx.restore();
     drawPowerBar();
@@ -1784,6 +1845,8 @@
   };
 
   dbg.fire = (angle, power) => fireShot(angle ?? aimAngle, power ?? aimPower);
+  dbg.preview = (angle, power) => simulatePreview(angle ?? aimAngle, power ?? aimPower);
+  dbg.aim = () => ({ angle: aimAngle, power: aimPower, anchor: { x: anchor.x, y: anchor.y }, maxPull });
 
   // Menjalankan urutan tembakan secara sinkron (untuk menguji keterpecahan level).
   dbg.simulate = (shots) => {

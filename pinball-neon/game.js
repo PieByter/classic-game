@@ -16,6 +16,11 @@
   const LANE_X = 416;
   const LANE_FLOOR = 762;
   const LANE_REST = LANE_FLOOR - BALL_R;
+  const ARCH_CX = 225;
+  const ARCH_CY = 233;
+  const ARCH_R = 209;
+  const GATE_Y = 195;
+  const INNER_WALL_TOP = 205;
   const TAU = Math.PI * 2;
   const LEFT_CODES = new Set(["KeyA", "ArrowLeft", "KeyL"]);
   const RIGHT_CODES = new Set(["KeyD", "ArrowRight", "KeyR"]);
@@ -49,6 +54,7 @@
   let drainFlash = 0;
   let shake = 0;
   let stuckTimer = 0;
+  let laneTrapTimer = 0;
 
   const ball = { x: LANE_X, y: LANE_REST, vx: 0, vy: 0 };
   const plunger = { charging: false, charge: 0, sources: new Set(), releaseAnim: 0, fullPinged: false };
@@ -146,6 +152,7 @@
     drainFlash = 0;
     shake = 0;
     stuckTimer = 0;
+    laneTrapTimer = 0;
     particles = [];
     floats = [];
     trail = [];
@@ -324,9 +331,9 @@
     segments = [];
     slingShapes = [];
     // Lengkung atas: setengah lingkaran dari dinding kiri ke kanan.
-    const cx = 225;
-    const cy = 233;
-    const radius = 209;
+    const cx = ARCH_CX;
+    const cy = ARCH_CY;
+    const radius = ARCH_R;
     const steps = 40;
     let prev = null;
     for (let i = 0; i <= steps; i += 1) {
@@ -336,17 +343,22 @@
       if (prev) addSeg(prev.x, prev.y, x, y, { e: 0.58 });
       prev = { x, y };
     }
-    // Dinding kiri dan pemandu bawah kiri.
+    // Dinding kiri dan pemandu bawah kiri. Pemandu berakhir tepat di poros
+    // flipper kiri agar tidak ada celah sempit tempat bola tersangkut.
     addSeg(16, 233, 16, 648);
-    addSeg(16, 648, 115, 738);
+    addSeg(16, 648, 116, 720);
     // Dinding kanan luar, lantai jalur peluncur, dan sekat jalur.
+    // Lantai jalur diberi pantulan rendah agar bola cepat tenang saat menunggu peluncur.
     addSeg(434, 233, 434, 786);
-    addSeg(398, LANE_FLOOR, 434, LANE_FLOOR);
-    addSeg(398, LANE_FLOOR, 398, 170);
-    // Pemandu bawah kanan.
-    addSeg(398, 648, 299, 738);
-    // Gerbang satu arah di atas jalur peluncur.
-    addSeg(398, 160, 434, 160, { oneWay: true, e: 0.4 });
+    addSeg(398, LANE_FLOOR, 434, LANE_FLOOR, { e: 0.18 });
+    addSeg(398, LANE_FLOOR, 398, INNER_WALL_TOP);
+    // Pemandu bawah kanan, berakhir di poros flipper kanan.
+    addSeg(398, 648, 298, 720);
+    // Gerbang satu arah di mulut jalur peluncur. Diletakkan cukup jauh di bawah
+    // lengkung atas (GATE_Y=195 vs lengkung di x=416 sekitar y=148) supaya bola
+    // tidak terjepit di antara gerbang dan lengkung, dan sekat berhenti 10px di
+    // bawah gerbang agar bola bisa keluar ke kiri setelah melewati gerbang.
+    addSeg(398, GATE_Y, 434, GATE_Y, { oneWay: true, e: 0.4 });
 
     // Slingshot: dua segitiga dengan sisi aktif menghadap tengah meja.
     const shapes = [
@@ -411,6 +423,7 @@
     ball.vy = 0;
     trail = [];
     stuckTimer = 0;
+    laneTrapTimer = 0;
   }
 
   function isBallReady() {
@@ -421,9 +434,19 @@
       && Math.abs(ball.vy) < 45;
   }
 
+  // Segmen tumbukan flipper dipotong sedikit dari poros agar ujung bulat pangkal
+  // flipper tidak membentuk celah sempit dengan pemandu tempat bola tersangkut.
+  function flipperCollider(f) {
+    const trim = 10;
+    const dx = Math.cos(f.angle);
+    const dy = Math.sin(f.angle);
+    return { x1: f.px + dx * trim, y1: f.py + dy * trim, x2: f.tipX, y2: f.tipY };
+  }
+
   function isOnFlipper() {
     for (const f of flippers) {
-      const cp = closestOnSeg(ball.x, ball.y, f.px, f.py, f.tipX, f.tipY);
+      const seg = flipperCollider(f);
+      const cp = closestOnSeg(ball.x, ball.y, seg.x1, seg.y1, seg.x2, seg.y2);
       if (Math.hypot(ball.x - cp.x, ball.y - cp.y) < BALL_R + f.r + 3) return true;
     }
     return false;
@@ -673,7 +696,8 @@
   }
 
   function collideFlipper(body, flipper) {
-    const cp = closestOnSeg(body.x, body.y, flipper.px, flipper.py, flipper.tipX, flipper.tipY);
+    const seg = flipperCollider(flipper);
+    const cp = closestOnSeg(body.x, body.y, seg.x1, seg.y1, seg.x2, seg.y2);
     const dx = body.x - cp.x;
     const dy = body.y - cp.y;
     const distSq = dx * dx + dy * dy;
@@ -754,6 +778,39 @@
     }
   }
 
+  // Jaring pengaman: kembalikan bola ke dalam meja bila ia sempat lolos dari
+  // dinding/lengkung karena tumbukan kecepatan tinggi.
+  function containBall() {
+    const r = BALL_R;
+    if (ball.y < ARCH_CY) {
+      const dx = ball.x - ARCH_CX;
+      const dy = ball.y - ARCH_CY;
+      const d = Math.hypot(dx, dy);
+      const limit = ARCH_R - r;
+      if (d > limit + 3) {
+        const nx = dx / (d || 1);
+        const ny = dy / (d || 1);
+        ball.x = ARCH_CX + nx * limit;
+        ball.y = ARCH_CY + ny * limit;
+        const vn = ball.vx * nx + ball.vy * ny;
+        if (vn > 0) {
+          ball.vx -= 1.5 * vn * nx;
+          ball.vy -= 1.5 * vn * ny;
+        }
+      }
+    } else {
+      const left = 16 + r;
+      const right = 434 - r;
+      if (ball.x < left - 3) {
+        ball.x = left;
+        if (ball.vx < 0) ball.vx = -ball.vx * 0.55;
+      } else if (ball.x > right + 3) {
+        ball.x = right;
+        if (ball.vx > 0) ball.vx = -ball.vx * 0.55;
+      }
+    }
+  }
+
   function substep(h) {
     for (const flipper of flippers) updateFlipper(flipper, h);
 
@@ -767,6 +824,7 @@
       for (const bumper of bumpers) collideBumper(ball, bumper);
       for (const flipper of flippers) collideFlipper(ball, flipper);
     }
+    containBall();
     limitSpeed(ball);
     checkRollovers();
 
@@ -809,6 +867,24 @@
       ball.vx += direction * rand(140, 220);
       ball.vy -= rand(240, 340);
       addFloat(ball.x, ball.y - 22, "BANTUAN", "#5ee7ff", 0.8);
+    }
+
+    // Bola yang berhenti/tertahan di mulut jalur peluncur (di atas gerbang satu
+    // arah) didorong ke kiri agar masuk kembali ke area permainan.
+    const inLaneMouth = ball.x > 390 && ball.y < GATE_Y + 6 && !isBallReady();
+    if (inLaneMouth) {
+      laneTrapTimer += dt;
+    } else {
+      laneTrapTimer = Math.max(0, laneTrapTimer - dt * 2);
+    }
+    if (laneTrapTimer > 0.45) {
+      laneTrapTimer = 0;
+      ball.x = Math.min(ball.x, 420);
+      ball.y = Math.min(ball.y, GATE_Y - BALL_R);
+      ball.vx = -rand(230, 320);
+      ball.vy = -rand(140, 230);
+      sfx("wall", 0.4);
+      addFloat(ball.x, ball.y - 22, "KELUAR JALUR", "#5ee7ff", 0.8);
     }
   }
 
