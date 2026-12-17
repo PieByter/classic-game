@@ -938,6 +938,13 @@
       if (timeline.tasks.length) timeline.wait += timeline.tasks[0].delay;
       else timeline.active = false;
     }
+    // finishMove() bisa berjalan saat timeline masih aktif, sehingga pit belum
+    // diaktifkan lagi. Setelah antrean selesai, segarkan UI giliran & pit agar
+    // pemain bisa langsung memilih lubang berikutnya.
+    if (!timeline.active && state === "playing") {
+      updateTurnUI();
+      updateInteractivity();
+    }
   }
   requestAnimationFrame(tick);
 
