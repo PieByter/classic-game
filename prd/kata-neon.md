@@ -30,7 +30,7 @@ Pemain kasual, pengguna HP, dan pencinta puzzle kata.
 
 ## 5. Kontrol
 
-- **Desktop:** keyboard huruf, `Enter` untuk mengirim, `Backspace` menghapus; `P`/`Esc` pause; `M` mute.
+- **Desktop:** keyboard huruf A–Z (termasuk `M` saat bermain), `Enter` untuk mengirim, `Backspace` menghapus; `P`/`Esc` pause; `M` di menu/pause atau tombol suara HUD untuk mute.
 - **Sentuh:** keyboard QWERTY on-screen dengan tombol lebar ENTER dan HAPUS.
 - Warna tombol keyboard mengikuti status terbaik per huruf.
 

@@ -55,7 +55,7 @@
     footer: "KATA NEON · KATA / 25",
     accent: "#4fffb0",
     status: "SIAP",
-    hint: "ketik 5 huruf lalu <kbd>Enter</kbd> · <kbd>Backspace</kbd> hapus · hijau posisi tepat, kuning huruf ada · <kbd>P</kbd> pause",
+    hint: "ketik 5 huruf lalu <kbd>Enter</kbd> · <kbd>Backspace</kbd> hapus · hijau posisi tepat, kuning huruf ada · <kbd>P</kbd> pause · mute lewat tombol suara",
     stats: [
       { key: "mode", label: "MODE", value: "HARIAN" },
       { key: "try", label: "COBAAN", value: "0/6", className: "accent-cyan" },
@@ -697,6 +697,19 @@
     wrapEl.style.setProperty("--kt-tile", `${tile}px`);
     keyboardEl.style.width = `${Math.min(Math.floor(rect.width - 16), 520)}px`;
   }
+
+  // Shell memakai tombol M untuk mute (bubble phase di window). Saat bermain,
+  // huruf M adalah input huruf, jadi intercept lebih dulu di capture phase agar
+  // tidak dibatalkan oleh handler mute shell. Mute tetap tersedia lewat tombol
+  // suara di HUD dan tombol M saat di menu/pause/over.
+  window.addEventListener("keydown", (event) => {
+    if (event.code !== "KeyM" || state !== "playing") return;
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    if (!event.repeat) handleKey("M");
+  }, true);
 
   window.addEventListener("keydown", (event) => {
     if (event.defaultPrevented) return;

@@ -4,7 +4,7 @@ Tebak kata bahasa Indonesia lima huruf dalam enam percobaan. Tersedia mode **Har
 
 ## Kontrol
 
-- **Desktop:** ketik huruf A–Z, `Enter` mengirim tebakan, `Backspace` menghapus; `P`/`Esc` pause; `M` mute.
+- **Desktop:** ketik huruf A–Z (termasuk `M` saat bermain), `Enter` mengirim tebakan, `Backspace` menghapus; `P`/`Esc` pause; `M` di menu/pause atau tombol suara HUD untuk mute.
 - **Sentuh:** keyboard QWERTY on-screen dengan tombol **ENTER** dan **HAPUS**.
 
 ## Cara main
