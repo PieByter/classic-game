@@ -1,6 +1,6 @@
 # Classic Game
 
-Koleksi **21 mini game browser** bertema arcade neon dengan **dashboard** untuk mencari, memfilter, menandai favorit, dan memantau rekor. Semua game berjalan offline, tanpa install, tanpa server, dan tanpa build step. Rekor serta pengaturan tersimpan otomatis di `localStorage`.
+Koleksi **35 mini game browser** bertema arcade neon dengan **dashboard** untuk mencari, memfilter, menandai favorit, dan memantau rekor. Semua game berjalan offline, tanpa install, tanpa server, dan tanpa build step. Rekor serta pengaturan tersimpan otomatis di `localStorage`.
 
 ## Daftar game
 
@@ -27,12 +27,26 @@ Koleksi **21 mini game browser** bertema arcade neon dengan **dashboard** untuk 
 | 19 | Warung Tycoon | `warung-tycoon/` | Manajemen waktu | Pelanggan, stok, upgrade, 3 menit/hari |
 | 20 | Candi Stack | `candi-stack/` | Timing | Perfect, kamera naik, rekor tinggi |
 | 21 | Batik Pattern | `batik-pattern/` | Puzzle pola | 12 level, hint, pola prosedural |
+| 22 | Congklak Neon | `congklak-neon/` | Puzzle tradisional | Congklak vs AI, 3 kesulitan, tangkap dan lumbung |
+| 23 | Block Drop Neon | `block-drop-neon/` | Puzzle susun blok | Antrean NEXT, hold, combo, level kecepatan |
+| 24 | Gasing Neon | `gasing-neon/` | Adu gasing | Timing lemparan, boost, fisika, 3 ronde |
+| 25 | Kata Neon | `kata-neon/` | Tebak kata | Mode harian dan bebas, kamus Indonesia, statistik |
+| 26 | Pinball Neon | `pinball-neon/` | Pinball | Flipper, bumper, target misi, multiplier |
+| 27 | Slingshot Neon | `slingshot-neon/` | Fisika katapel | 6 level struktur, proyektil, balok runtuh |
+| 28 | Bomber Neon | `bomber-neon/` | Labirin bom | Bom berantai, peti, power-up, musuh AI |
+| 29 | Crossy Neon | `crossy-neon/` | Seberang jalan | Jalan raya dan sungai prosedural |
+| 30 | Neon Jumper | `neon-jumper/` | Platform vertikal | Platform bergerak, rapuh, pegas, orb |
+| 31 | Air Hockey Neon | `air-hockey-neon/` | Olahraga meja | 1P vs AI 3 kesulitan dan 2P lokal |
+| 32 | Panjat Pinang Neon | `panjat-pinang-neon/` | Timing & mashing | Tiang licin, gerbang timing, hadiah |
+| 33 | Lompat Batu Neon | `lompat-batu-neon/` | Timing lompat | Tradisi Nias, combo, 3 nyawa |
+| 34 | Kelereng Neon | `kelereng-neon/` | Fisika kelereng | Bidik dan tembak, target bertambah |
+| 35 | Sudoku Neon | `sudoku-neon/` | Puzzle logika | 3 kesulitan, catatan, hint, timer |
 
 ## Dashboard
 
 `index.html` adalah dashboard untuk seluruh koleksi:
 
-- Ringkasan 21 game, 5 kategori, jumlah rekor tersimpan, sesi yang dilacak, dan pemakaian `localStorage`.
+- Ringkasan 35 game, 5 kategori, jumlah rekor tersimpan, sesi yang dilacak, dan pemakaian `localStorage`.
 - Pencarian judul/genre/tag, filter kategori, serta urutan koleksi, paling sering, terakhir dimainkan, A–Z, atau kategori.
 - Favorit, tampilan "pernah dimainkan", dan kartu **Lanjutkan** untuk sesi terakhir.
 - Modal detail berisi deskripsi, kontrol, fitur, dan kunci penyimpanan tiap game.
@@ -71,7 +85,7 @@ classic-game/
 │  ├─ arcade.js
 │  ├─ arcade.css
 │  └─ vendor/three.min.js
-├─ prd/                    # 18 PRD + index + common requirements
+├─ prd/                    # 32 PRD + index + common requirements
 ├─ ular-neon/
 ├─ flappy-bird/
 ├─ kota-3d/
@@ -92,7 +106,21 @@ classic-game/
 ├─ sliding-puzzle-neon/
 ├─ warung-tycoon/
 ├─ candi-stack/
-└─ batik-pattern/
+├─ batik-pattern/
+├─ congklak-neon/
+├─ block-drop-neon/
+├─ gasing-neon/
+├─ kata-neon/
+├─ pinball-neon/
+├─ slingshot-neon/
+├─ bomber-neon/
+├─ crossy-neon/
+├─ neon-jumper/
+├─ air-hockey-neon/
+├─ panjat-pinang-neon/
+├─ lompat-batu-neon/
+├─ kelereng-neon/
+└─ sudoku-neon/
 ```
 
 Setiap folder game berisi `index.html`, `style.css`, `game.js`, dan `README.md` (game lama menyesuaikan).

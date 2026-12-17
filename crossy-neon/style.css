@@ -1,0 +1,30 @@
+.cn-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  padding: 5px 12px;
+  border: 1px solid rgba(79, 255, 176, .2);
+  border-radius: 999px;
+  background: rgba(5, 12, 18, .72);
+  color: rgba(185, 230, 214, .82);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  white-space: nowrap;
+  pointer-events: none;
+  max-width: calc(100% - 24px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cn-tip-mobile { display: none; }
+.cn-tip-desktop { display: inline; }
+
+@media (pointer: coarse), (max-width: 760px) {
+  .cn-hint { bottom: 10px; font-size: 8.5px; letter-spacing: .06em; }
+  .cn-tip-mobile { display: inline; }
+  .cn-tip-desktop { display: none; }
+}
+@media (max-height: 560px) {
+  .cn-hint { display: none; }
+}

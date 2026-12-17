@@ -1,0 +1,77 @@
+.ah-panel {
+  width: min(94%, 460px);
+  max-height: calc(100% - 8px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  text-align: left;
+}
+.ah-panel h1,
+.ah-panel .arcade-eyebrow,
+.ah-panel .arcade-text,
+.ah-panel .arcade-start {
+  text-align: center;
+}
+.ah-menu { display: grid; gap: 9px; margin: 0 0 12px; }
+.ah-menu[hidden] { display: none; }
+.ah-label {
+  margin: 0;
+  color: var(--muted);
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: .18em;
+}
+.ah-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.ah-diffs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; transition: opacity .2s; }
+.ah-diffs[data-disabled="true"] { opacity: .32; pointer-events: none; }
+.ah-choice {
+  display: grid;
+  gap: 3px;
+  justify-items: center;
+  padding: 10px 6px;
+  border: 1px solid rgba(94, 231, 255, .18);
+  border-radius: 10px;
+  background: rgba(94, 231, 255, .04);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color .2s, background .2s, box-shadow .2s;
+}
+.ah-choice b { font-size: 11px; font-weight: 900; letter-spacing: .08em; }
+.ah-choice span { font-size: 8px; color: var(--muted); letter-spacing: .03em; text-align: center; }
+.ah-choice:hover { border-color: rgba(94, 231, 255, .45); }
+.ah-choice.active {
+  border-color: var(--cyan);
+  background: rgba(94, 231, 255, .12);
+  box-shadow: 0 0 16px rgba(94, 231, 255, .18);
+}
+.ah-choice.active b { color: var(--cyan); }
+.ah-record {
+  padding: 8px 10px;
+  border: 1px dashed rgba(94, 231, 255, .24);
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: .03em;
+}
+.ah-record b { color: var(--gold); }
+
+.ah-overlay-btn {
+  width: 100%;
+  margin-top: 9px;
+  padding: 9px 12px;
+  border: 1px solid rgba(94, 231, 255, .2);
+  border-radius: 10px;
+  background: rgba(94, 231, 255, .05);
+  color: var(--cyan);
+  font: 800 10px/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .1em;
+  cursor: pointer;
+  transition: border-color .2s, background .2s;
+}
+.ah-overlay-btn:hover { border-color: rgba(94, 231, 255, .5); background: rgba(94, 231, 255, .1); }
+.ah-overlay-btn[hidden] { display: none; }
+
+@media (max-width: 430px) {
+  .ah-panel { padding: 16px 14px; }
+  .ah-choice { padding: 8px 4px; }
+  .ah-choice b { font-size: 10px; }
+}

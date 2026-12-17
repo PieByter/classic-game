@@ -1,0 +1,12 @@
+.arcade-canvas {
+  touch-action: none;
+  cursor: crosshair;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.arcade-ui {
+  pointer-events: none;
+}
+.arcade-ui > * {
+  pointer-events: none;
+}

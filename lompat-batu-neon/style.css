@@ -1,0 +1,80 @@
+.arcade-text { white-space: pre-line; }
+
+.lb-controls {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  padding: 30px 12px calc(14px + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(180deg, rgba(4, 7, 13, 0), rgba(4, 7, 13, .38) 45%, rgba(4, 7, 13, .84));
+  pointer-events: none;
+}
+.arcade-ui > .lb-controls { pointer-events: none; }
+
+.lb-jump {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 96px;
+  height: 96px;
+  padding: 0;
+  border: 1.5px solid rgba(255, 140, 66, .45);
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 30%, rgba(255, 140, 66, .22), rgba(24, 13, 8, .9));
+  color: #ffd9b8;
+  font: inherit;
+  font-weight: 900;
+  letter-spacing: .1em;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .38), inset 0 1px 0 rgba(255, 255, 255, .08);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  pointer-events: auto;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: pointer;
+  opacity: .55;
+  transition: transform .09s ease, box-shadow .18s ease, border-color .18s ease, opacity .18s ease;
+}
+.lb-jump b { font-size: 15px; line-height: 1.1; }
+.lb-jump .lb-tag {
+  font-size: 8px;
+  line-height: 1;
+  letter-spacing: .16em;
+  color: rgba(255, 217, 184, .55);
+}
+.lb-jump.is-live {
+  opacity: 1;
+  border-color: rgba(255, 140, 66, .75);
+}
+.lb-jump.is-hot {
+  border-color: #ff8c42;
+  box-shadow: 0 0 34px rgba(255, 140, 66, .48), inset 0 1px 0 rgba(255, 255, 255, .12);
+  animation: lbPulse .85s ease-in-out infinite;
+}
+.lb-jump.is-hot .lb-tag { color: #ff8c42; }
+.lb-jump.pressed { transform: scale(.94); }
+@keyframes lbPulse {
+  0%, 100% { box-shadow: 0 0 22px rgba(255, 140, 66, .3); }
+  50% { box-shadow: 0 0 40px rgba(255, 140, 66, .58); }
+}
+
+@media (max-width: 520px) {
+  .lb-controls { padding: 26px 10px calc(12px + env(safe-area-inset-bottom, 0px)); }
+  .lb-jump { width: 92px; height: 92px; }
+  .lb-jump b { font-size: 14px; }
+}
+@media (max-height: 560px) {
+  .lb-controls { padding: 16px 8px calc(7px + env(safe-area-inset-bottom, 0px)); }
+  .lb-jump { width: 68px; height: 68px; }
+  .lb-jump b { font-size: 11px; }
+  .lb-jump .lb-tag { font-size: 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lb-jump.is-hot { animation: none; }
+}

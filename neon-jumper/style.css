@@ -1,0 +1,54 @@
+.nj-controls {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: max(14px, env(safe-area-inset-bottom, 0px));
+  display: flex;
+  justify-content: space-between;
+  padding: 0 16px;
+  pointer-events: none;
+  z-index: 4;
+}
+.nj-btn {
+  width: 68px;
+  height: 68px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1.5px solid rgba(79, 255, 176, .4);
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 30%, rgba(79, 255, 176, .16), rgba(5, 14, 22, .78));
+  color: #dffaef;
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .32);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: pointer;
+  opacity: .82;
+  transition: transform .08s ease, background .12s ease, border-color .12s ease;
+}
+.nj-btn:active, .nj-btn.held {
+  transform: scale(.94);
+  border-color: var(--mint);
+  background: radial-gradient(circle at 40% 30%, rgba(79, 255, 176, .34), rgba(8, 24, 30, .9));
+}
+.nj-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+@media (hover: hover) and (pointer: fine) {
+  .nj-btn { opacity: .58; }
+  .nj-btn:hover { opacity: 1; }
+}
+@media (max-width: 520px) {
+  .nj-controls { padding: 0 14px; }
+  .nj-btn { width: 64px; height: 64px; font-size: 22px; }
+}
+@media (max-height: 560px) {
+  .nj-controls { bottom: 8px; }
+  .nj-btn { width: 54px; height: 54px; font-size: 19px; }
+}

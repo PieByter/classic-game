@@ -259,8 +259,124 @@
     return progress > 1 ? { label: "PROGRESS", value: `Level ${progress}` } : null;
   }
 
+  function congklakRecord() {
+    const total = ["winsEasy", "winsMedium", "winsHard"]
+      .reduce((sum, suffix) => sum + readNum(`classicGame.congklakNeon.${suffix}`), 0);
+    return total > 0 ? { label: "KEMENANGAN", value: `${total} menang` } : null;
+  }
+
+  function blockDropRecord() {
+    const score = readNum("classicGame.blockDropNeon.bestScore");
+    const lines = readNum("classicGame.blockDropNeon.bestLines");
+    if (!score && !lines) return null;
+    return {
+      label: "SKOR TERBAIK",
+      value: lines ? `${fmtNum(score)} · ${lines} baris` : fmtNum(score)
+    };
+  }
+
+  function gasingRecord() {
+    const score = readNum("classicGame.gasingNeon.bestScore");
+    const wins = readNum("classicGame.gasingNeon.bestWins");
+    if (!score && !wins) return null;
+    return {
+      label: "SKOR TERBAIK",
+      value: wins ? `${fmtNum(score)} · ${wins} menang` : fmtNum(score)
+    };
+  }
+
+  function kataRecord() {
+    const stats = readJSON("classicGame.kataNeon.stats", null);
+    const best = Math.max(readNum("classicGame.kataNeon.bestStreak"), Number(stats && stats.maxStreak) || 0);
+    const wins = Number(stats && stats.wins) || 0;
+    if (!best && !wins) return null;
+    return {
+      label: "STREAK TERBAIK",
+      value: wins ? `${best} hari · ${wins} menang` : `${best} hari`
+    };
+  }
+
+  function slingshotRecord() {
+    const score = readNum("classicGame.slingshotNeon.bestScore");
+    const level = readNum("classicGame.slingshotNeon.bestLevel");
+    if (!score && !level) return null;
+    return {
+      label: "SKOR TERBAIK",
+      value: level ? `${fmtNum(score)} · level ${level}` : fmtNum(score)
+    };
+  }
+
+  function bomberRecord() {
+    const score = readNum("classicGame.bomberNeon.bestScore");
+    const level = readNum("classicGame.bomberNeon.bestLevel");
+    if (!score && !level) return null;
+    return {
+      label: "SKOR TERBAIK",
+      value: level ? `${fmtNum(score)} · level ${level}` : fmtNum(score)
+    };
+  }
+
+  function neonJumperRecord() {
+    const score = readNum("classicGame.neonJumper.bestScore");
+    const height = readNum("classicGame.neonJumper.bestHeight");
+    if (!score && !height) return null;
+    return {
+      label: "REKOR TINGGI",
+      value: height ? `${fmtNum(height)} m · skor ${fmtNum(score)}` : `Skor ${fmtNum(score)}`
+    };
+  }
+
+  function airHockeyRecord() {
+    const ai = ["winsEasy", "winsMedium", "winsHard"]
+      .reduce((sum, suffix) => sum + readNum(`classicGame.airHockeyNeon.${suffix}`), 0);
+    const pvp = readNum("classicGame.airHockeyNeon.wins2p1") + readNum("classicGame.airHockeyNeon.wins2p2");
+    if (!ai && !pvp) return null;
+    return {
+      label: "KEMENANGAN",
+      value: pvp ? `${ai} vs AI · ${pvp} 2P` : `${ai} vs AI`
+    };
+  }
+
+  function panjatRecord() {
+    const score = readNum("classicGame.panjatPinangNeon.bestScore");
+    const height = readNum("classicGame.panjatPinangNeon.bestHeight");
+    if (!score && !height) return null;
+    return {
+      label: "SKOR TERBAIK",
+      value: height ? `${fmtNum(score)} · ${fmtNum(height)} m` : fmtNum(score)
+    };
+  }
+
+  function lompatRecord() {
+    const score = readNum("classicGame.lompatBatuNeon.bestScore");
+    const level = readNum("classicGame.lompatBatuNeon.bestLevel");
+    if (!score && !level) return null;
+    return {
+      label: "SKOR TERBAIK",
+      value: level ? `${fmtNum(score)} · level ${level}` : fmtNum(score)
+    };
+  }
+
+  function kelerengRecord() {
+    const score = readNum("classicGame.kelerengNeon.bestScore");
+    const level = readNum("classicGame.kelerengNeon.bestLevel");
+    if (!score && !level) return null;
+    return {
+      label: "SKOR TERBAIK",
+      value: level ? `${fmtNum(score)} · level ${level}` : fmtNum(score)
+    };
+  }
+
+  function sudokuRecord() {
+    const times = ["bestTimeEasy", "bestTimeMedium", "bestTimeHard"]
+      .map((suffix) => readNum(`classicGame.sudokuNeon.${suffix}`))
+      .filter((time) => time > 0);
+    if (!times.length) return null;
+    return { label: "TERCEPAT", value: fmtDuration(Math.min(...times)) };
+  }
+
   // ---------------------------------------------------------------------------
-  // Data 21 game
+  // Data 35 game
   // ---------------------------------------------------------------------------
 
   const GAMES = [
@@ -473,6 +589,146 @@
       features: ["12 level dan 3 ukuran", "Pola prosedural", "Hint dan progres"],
       storage: ["classicGame.batikPattern.*"],
       record: batikRecord
+    },
+    {
+      id: "congklak-neon", num: "22", title: "Congklak Neon", folder: "congklak-neon/",
+      category: "Indonesia", genre: "Puzzle tradisional", accent: "#ffd166",
+      desc: "Main congklak tradisional melawan AI pada tiga tingkat kesulitan; tabur biji, tangkap, dan isi lumbungmu.",
+      tags: ["CONGKLAK", "VS AI", "3 LEVEL"],
+      controls: "Klik atau ketuk lubang sendiri, atau tekan 1–6; P pause; M mute.",
+      features: ["Papan 6 lubang dan 2 lumbung", "Aturan tangkap, lumbung, dan giliran ekstra", "AI Pemula, Sedang, dan Mahir"],
+      storage: ["classicGame.congklakNeon.*"],
+      record: congklakRecord
+    },
+    {
+      id: "block-drop-neon", num: "23", title: "Block Drop Neon", folder: "block-drop-neon/",
+      category: "Klasik", genre: "Puzzle susun blok", accent: "#b388ff",
+      desc: "Susun blok jatuh, bersihkan baris, dan gunakan hold serta combo untuk skor tinggi.",
+      tags: ["BLOK", "COMBO", "HOLD"],
+      controls: "A/D atau panah geser, W/X/Z rotasi, Space hard drop, C/Shift hold; tombol sentuh di HP.",
+      features: ["Papan 10×20 dan 7 jenis blok", "Antrean NEXT, hold, dan ghost piece", "Combo dan level kecepatan"],
+      storage: ["classicGame.blockDropNeon.*"],
+      record: blockDropRecord
+    },
+    {
+      id: "gasing-neon", num: "24", title: "Gasing Neon", folder: "gasing-neon/",
+      category: "Indonesia", genre: "Adu gasing", accent: "#ff8c42",
+      desc: "Adu gasing di arena neon: kunci kekuatan lemparan, boost, dan kalahkan lawan dalam tiga ronde.",
+      tags: ["GASING", "FISIKA", "3 RONDE"],
+      controls: "Space, klik, atau ketuk untuk launch dan boost; tombol aksi di HP; P pause.",
+      features: ["Timing lemparan dan boost", "Fisika tabrakan dan spin", "Lawan makin kuat tiap ronde"],
+      storage: ["classicGame.gasingNeon.*"],
+      record: gasingRecord
+    },
+    {
+      id: "kata-neon", num: "25", title: "Kata Neon", folder: "kata-neon/",
+      category: "Puzzle", genre: "Tebak kata", accent: "#4fffb0",
+      desc: "Tebak kata Indonesia lima huruf dalam enam percobaan; main harian atau bebas.",
+      tags: ["KATA", "HARIAN", "STREAK"],
+      controls: "Ketik pada keyboard atau ketuk keyboard layar; Enter kirim; P pause; M mute.",
+      features: ["Mode harian dan bebas", "Kamus kata Indonesia", "Statistik dan distribusi tebakan"],
+      storage: ["classicGame.kataNeon.*"],
+      record: kataRecord
+    },
+    {
+      id: "pinball-neon", num: "26", title: "Pinball Neon", folder: "pinball-neon/",
+      category: "Arcade", genre: "Pinball", accent: "#ff5bd8",
+      desc: "Jalankan bola pinball, pukul bumper, aktifkan misi, dan kumpulkan skor setinggi mungkin.",
+      tags: ["PINBALL", "FLIPPER", "MISI"],
+      controls: "A/← dan D/→ untuk flipper, tahan-lepas Space untuk peluncur; tombol sentuh di HP.",
+      features: ["Flipper dan fisika bola", "Bumper, slingshot, dan target misi", "Multiplier dan tiga bola"],
+      storage: ["classicGame.pinballNeon.*"],
+      record: scoreRecord("classicGame.pinballNeon.bestScore")
+    },
+    {
+      id: "slingshot-neon", num: "27", title: "Slingshot Neon", folder: "slingshot-neon/",
+      category: "Arcade", genre: "Fisika katapel", accent: "#ffd166",
+      desc: "Tarik katapel, luncurkan proyektil, dan runtuhkan struktur untuk menghancurkan semua target.",
+      tags: ["KATAPEL", "FISIKA", "6 LEVEL"],
+      controls: "Tarik dan lepas untuk menembak; panah dan Space sebagai alternatif; R ulang level; P pause.",
+      features: ["Enam level struktur", "Fisika proyektil dan balok", "Skor dan rekor"],
+      storage: ["classicGame.slingshotNeon.*"],
+      record: slingshotRecord
+    },
+    {
+      id: "bomber-neon", num: "28", title: "Bomber Neon", folder: "bomber-neon/",
+      category: "Arcade", genre: "Labirin bom", accent: "#ff5bd8",
+      desc: "Letakkan bom, hancurkan peti, kumpulkan power-up, dan kalahkan semua musuh di labirin neon.",
+      tags: ["BOM", "LABIRIN", "POWER-UP"],
+      controls: "WASD atau panah bergerak, Space pasang bom; D-pad dan tombol BOM di HP; P pause.",
+      features: ["Labirin dan peti acak", "Ledakan berantai dan power-up", "Musuh AI dan level tanpa batas"],
+      storage: ["classicGame.bomberNeon.*"],
+      record: bomberRecord
+    },
+    {
+      id: "crossy-neon", num: "29", title: "Crossy Neon", folder: "crossy-neon/",
+      category: "Arcade", genre: "Seberang jalan", accent: "#4fffb0",
+      desc: "Lompati jalan raya dan sungai yang sibuk; seberangi sebanyak mungkin lajur tanpa tertabrak.",
+      tags: ["LALU LINTAS", "SUNGAI", "ENDLESS"],
+      controls: "Panah atau WASD, usap layar, atau ketuk untuk maju; P pause; M mute.",
+      features: ["Lajur jalan dan sungai prosedural", "Kesulitan meningkat", "Skor lajur dan rekor"],
+      storage: ["classicGame.crossyNeon.*"],
+      record: scoreRecord("classicGame.crossyNeon.bestScore")
+    },
+    {
+      id: "neon-jumper", num: "30", title: "Neon Jumper", folder: "neon-jumper/",
+      category: "Arcade", genre: "Platform vertikal", accent: "#5ee7ff",
+      desc: "Lompat dari platform ke platform setinggi mungkin, kumpulkan orb, dan jangan sampai jatuh.",
+      tags: ["LOMPAT", "PLATFORM", "ENDLESS"],
+      controls: "A/D atau panah kiri/kanan; tombol ◀ ▶ di HP; P pause; M mute.",
+      features: ["Platform bergerak, rapuh, dan pegas", "Orb energi bonus", "Kamera naik dan rekor tinggi"],
+      storage: ["classicGame.neonJumper.*"],
+      record: neonJumperRecord
+    },
+    {
+      id: "air-hockey-neon", num: "31", title: "Air Hockey Neon", folder: "air-hockey-neon/",
+      category: "Arcade", genre: "Olahraga meja", accent: "#5ee7ff",
+      desc: "Kalahkan AI pada tiga kesulitan atau tantang teman dalam duel air hockey satu perangkat.",
+      tags: ["2 PEMAIN", "VS AI", "7 GOL"],
+      controls: "Seret mallet dengan mouse atau sentuh, atau WASD/panah; P pause; M mute.",
+      features: ["Mode 1P vs AI dan 2P lokal", "Tiga kesulitan AI", "Fisika puck dan gawang neon"],
+      storage: ["classicGame.airHockeyNeon.*"],
+      record: airHockeyRecord
+    },
+    {
+      id: "panjat-pinang-neon", num: "32", title: "Panjat Pinang Neon", folder: "panjat-pinang-neon/",
+      category: "Indonesia", genre: "Timing & mashing", accent: "#ffd166",
+      desc: "Panjat tiang pinang licin dengan tekanan kiri-kanan bergantian dan cengkeraman tepat waktu.",
+      tags: ["TRADISI", "TIMING", "REFLEKS"],
+      controls: "A/D bergantian, Space untuk cengkeraman; tombol KIRI/KANAN/CEKAM di HP; P pause.",
+      features: ["Tiang licin dengan gerbang timing", "Hadiah di beberapa ketinggian", "Timer dan rekor tinggi"],
+      storage: ["classicGame.panjatPinangNeon.*"],
+      record: panjatRecord
+    },
+    {
+      id: "lompat-batu-neon", num: "33", title: "Lompat Batu Neon", folder: "lompat-batu-neon/",
+      category: "Indonesia", genre: "Timing lompat", accent: "#ff8c42",
+      desc: "Ambil ancang-ancang dan lompat ke puncak batu Nias dengan timing yang tepat.",
+      tags: ["TRADISI NIAS", "TIMING", "3 NYAWA"],
+      controls: "Space, klik, atau ketuk untuk melompat; tombol LOMPAT di HP; P pause; M mute.",
+      features: ["Timing takeoff dan pendaratan", "Batu makin tinggi dan sempit", "Combo dan rekor skor"],
+      storage: ["classicGame.lompatBatuNeon.*"],
+      record: lompatRecord
+    },
+    {
+      id: "kelereng-neon", num: "34", title: "Kelereng Neon", folder: "kelereng-neon/",
+      category: "Klasik", genre: "Fisika kelereng", accent: "#5ee7ff",
+      desc: "Bidik dan tembak kelereng untuk menjatuhkan semua kelereng target keluar dari ring.",
+      tags: ["KELERENG", "FISIKA", "BIDIK"],
+      controls: "Tarik dan lepas untuk menembak; panah putar bidikan dan tahan Space; P pause.",
+      features: ["Fisika tumbukan kelereng", "Level dengan target bertambah", "Jatah tembakan dan skor"],
+      storage: ["classicGame.kelerengNeon.*"],
+      record: kelerengRecord
+    },
+    {
+      id: "sudoku-neon", num: "35", title: "Sudoku Neon", folder: "sudoku-neon/",
+      category: "Puzzle", genre: "Puzzle logika", accent: "#5ee7ff",
+      desc: "Isi papan Sudoku 9×9 dengan catatan, hint, dan tiga tingkat kesulitan.",
+      tags: ["SUDOKU", "CATATAN", "HINT"],
+      controls: "Panah pindah sel, 1–9 isi, N catatan, Backspace hapus, H hint; numpad layar di HP.",
+      features: ["Generator puzzle solusi unik", "Mode catatan dan tiga hint", "Timer dan rekor waktu"],
+      storage: ["classicGame.sudokuNeon.*"],
+      record: sudokuRecord
     }
   ];
 

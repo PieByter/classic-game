@@ -1,0 +1,83 @@
+.pn-tip {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  color: rgba(123, 166, 173, .8);
+  font-size: 9px;
+  letter-spacing: .08em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.pn-touch {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 8px;
+  height: 64px;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+  touch-action: none;
+}
+.pn-touch.show { display: flex; }
+.pn-btn {
+  pointer-events: auto;
+  height: 64px;
+  min-width: 84px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 91, 216, .45);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(35, 10, 42, .86), rgba(10, 5, 18, .9));
+  color: #ffd9f5;
+  font: 900 12px/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .14em;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 8px 22px rgba(0, 0, 0, .35);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.pn-btn small {
+  display: block;
+  margin-top: 4px;
+  color: rgba(255, 143, 230, .6);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+.pn-btn.plunge {
+  flex: 1;
+  max-width: 150px;
+  border-color: rgba(255, 209, 102, .5);
+  color: #ffe9b0;
+}
+.pn-btn.plunge small { color: rgba(255, 209, 102, .65); }
+.pn-btn.active,
+.pn-btn:active {
+  background: linear-gradient(180deg, rgba(255, 91, 216, .38), rgba(30, 8, 38, .95));
+  border-color: #ff9fe8;
+  box-shadow: 0 0 24px rgba(255, 91, 216, .35), inset 0 0 16px rgba(255, 91, 216, .18);
+  transform: translateY(1px);
+}
+.pn-btn.plunge.active,
+.pn-btn.plunge:active {
+  background: linear-gradient(180deg, rgba(255, 209, 102, .4), rgba(34, 24, 8, .95));
+  border-color: #ffd166;
+  box-shadow: 0 0 24px rgba(255, 209, 102, .35), inset 0 0 16px rgba(255, 209, 102, .18);
+}
+
+@media (pointer: coarse), (max-width: 700px) {
+  .pn-tip { display: none; }
+}
+@media (max-width: 430px) {
+  .pn-touch { left: 8px; right: 8px; bottom: 6px; gap: 8px; }
+  .pn-btn { height: 60px; min-width: 76px; padding: 0 10px; font-size: 11px; }
+  .pn-btn.plunge { max-width: 128px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pn-btn { transition: none; }
+}

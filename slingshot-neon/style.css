@@ -1,0 +1,89 @@
+.sn-tip {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  padding: 5px 12px;
+  border: 1px solid rgba(255, 209, 102, .16);
+  border-radius: 999px;
+  background: rgba(6, 14, 22, .62);
+  color: rgba(160, 196, 204, .85);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .07em;
+  white-space: nowrap;
+  pointer-events: none;
+  backdrop-filter: blur(3px);
+}
+.sn-tip b { color: var(--gold); font-weight: 900; }
+.sn-tip .sn-touch { display: none; }
+
+.sn-banner {
+  position: absolute;
+  left: 50%;
+  top: 20%;
+  transform: translate(-50%, -10px) scale(.96);
+  min-width: 210px;
+  padding: 13px 24px 15px;
+  border: 1px solid rgba(255, 209, 102, .45);
+  border-radius: 16px;
+  background: linear-gradient(160deg, rgba(18, 26, 32, .94), rgba(7, 13, 20, .94));
+  box-shadow: 0 0 40px rgba(255, 209, 102, .18), inset 0 1px 0 rgba(255, 255, 255, .06);
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+}
+.sn-banner.show {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+.sn-banner strong {
+  display: block;
+  color: var(--gold);
+  font-size: clamp(15px, 2.4vw, 19px);
+  font-weight: 900;
+  letter-spacing: .14em;
+  text-shadow: 0 0 22px rgba(255, 209, 102, .45);
+}
+.sn-banner span {
+  display: block;
+  margin-top: 5px;
+  color: var(--mint);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+.sn-overlay-btn {
+  width: 100%;
+  margin-top: 9px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 209, 102, .24);
+  border-radius: 10px;
+  background: rgba(255, 209, 102, .05);
+  color: var(--gold);
+  font: 800 10px/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .12em;
+  cursor: pointer;
+  transition: border-color .2s, background .2s;
+}
+.sn-overlay-btn:hover {
+  border-color: rgba(255, 209, 102, .55);
+  background: rgba(255, 209, 102, .1);
+}
+.sn-overlay-btn[hidden] { display: none; }
+
+@media (pointer: coarse), (max-width: 760px) {
+  .sn-tip .sn-keyboard { display: none; }
+  .sn-tip .sn-touch { display: inline; }
+}
+@media (max-width: 520px) {
+  .sn-tip {
+    bottom: 8px;
+    padding: 4px 9px;
+    font-size: 8px;
+    letter-spacing: .05em;
+  }
+  .sn-banner { top: 14%; padding: 11px 18px 13px; }
+}
